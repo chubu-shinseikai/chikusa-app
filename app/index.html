@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>千種区男子部</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -26,7 +26,10 @@ if (/^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL)) {
   var f = document.createElement('iframe');
   f.src = APP_URL;
   f.allow = 'clipboard-write';
-  document.body.appendChild(f);
+  document.body.appendChild(f);window.addEventListener('message', function (e) {
+    if (e.data !== 'chikusa-reload' || !/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
+    f.src = APP_URL + '?r=' + Date.now();
+  });
 } else {
   document.body.innerHTML = '<div class="msg">準備中です。</div>';
 }
